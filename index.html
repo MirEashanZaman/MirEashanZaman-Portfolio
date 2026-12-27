@@ -140,19 +140,19 @@
                         <span class="hero-word">Eashan</span>
                         <span class="hero-word">Zaman</span>
                     </h1>
-                    <p class="hero-sub hero-stagger" data-f="home-sub" contenteditable="false">Full-stack engineer building distributed NestJS backends, Next.js logistics platforms, Capacitor mobile apps, and HTML5 Canvas games</p>
+                    <p class="hero-sub hero-stagger" data-f="home-sub" contenteditable="false">Full-stack &amp; distributed systems engineer building multi-tenant AI SaaS, Voice AI scam defense, blockchain provenance, and enterprise logistics platforms</p>
                     <div class="hero-ctas hero-stagger">
                         <button type="button" class="btn btn-p magnetic-btn" onclick="go('portfolio')">View projects</button>
                         <button type="button" class="btn btn-o magnetic-btn" onclick="go('contact')">Contact</button>
                     </div>
                     <div class="hero-facts hero-stagger">
                         <div class="hero-fact">
-                            <span class="hero-fact-val" id="stat-total">15</span>
+                            <span class="hero-fact-val" id="stat-total">19</span>
                             <span class="hero-fact-lbl">Featured repos</span>
                         </div>
                         <div class="hero-fact">
-                            <span class="hero-fact-val" id="stat-ent">5</span>
-                            <span class="hero-fact-lbl">Enterprise &amp; AI systems</span>
+                            <span class="hero-fact-val" id="stat-ent">8</span>
+                            <span class="hero-fact-lbl">AI &amp; Enterprise</span>
                         </div>
                         <div class="hero-fact">
                             <span class="hero-fact-val" id="stat-games">4</span>
@@ -161,12 +161,11 @@
                     </div>
                 </div>
 
-                
                 <div class="arch-panel spotlight-card" id="arch-panel" aria-label="Featured system architecture">
                     <div class="arch-head">
                         <div class="arch-title-group">
-                            <span class="arch-kicker">Featured system</span>
-                            <div class="arch-title">Oil Supply &amp; Delivery Platform</div>
+                            <span class="arch-kicker" id="arch-kicker">Featured system · Workflow</span>
+                            <div class="arch-title" id="arch-panel-title">AI Customer Support Platform</div>
                         </div>
                         <span class="arch-live">
                             <span class="status-dot live-pulse" aria-hidden="true"></span>
@@ -177,50 +176,24 @@
                         </span>
                     </div>
 
+                    <div class="arch-sys-tabs" role="tablist" aria-label="Switch flagship system">
+                        <button type="button" class="arch-sys-tab active" data-sys="ai-support" role="tab" aria-selected="true" onclick="selectArchSystem('ai-support')">AI Support</button>
+                        <button type="button" class="arch-sys-tab" data-sys="kothaguard" role="tab" aria-selected="false" onclick="selectArchSystem('kothaguard')">KothaGuard</button>
+                        <button type="button" class="arch-sys-tab" data-sys="teach-me-back" role="tab" aria-selected="false" onclick="selectArchSystem('teach-me-back')">Teach Me Back</button>
+                        <button type="button" class="arch-sys-tab" data-sys="oil-supply" role="tab" aria-selected="false" onclick="selectArchSystem('oil-supply')">Oil Supply</button>
+                    </div>
+
                     <div class="arch-flow-wrap">
                         <div class="arch-rail" aria-hidden="true">
                             <div class="arch-packet"></div>
                             <div class="arch-packet p2"></div>
                         </div>
-                        <div class="arch-flow" role="tablist" aria-label="System layers">
-                            <button type="button" class="arch-node selected" data-arch="0" role="tab" aria-selected="true" onclick="selectArchNode(0, true)">
-                                <span class="arch-node-idx">01</span>
-                                <div class="arch-node-main">
-                                    <span class="arch-node-name">Dispatch &amp; telematics client</span>
-                                    <span class="arch-node-detail">Live GPS radar, ISO 9001 invoicing, e-POD sign-off</span>
-                                </div>
-                                <span class="arch-node-tag">Next.js 16</span>
-                            </button>
-                            <button type="button" class="arch-node" data-arch="1" role="tab" aria-selected="false" onclick="selectArchNode(1, true)">
-                                <span class="arch-node-idx">02</span>
-                                <div class="arch-node-main">
-                                    <span class="arch-node-name">Distributed ERP API</span>
-                                    <span class="arch-node-detail">Saga orchestration, token-bucket rate limiting</span>
-                                </div>
-                                <span class="arch-node-tag">NestJS</span>
-                            </button>
-                            <button type="button" class="arch-node" data-arch="2" role="tab" aria-selected="false" onclick="selectArchNode(2, true)">
-                                <span class="arch-node-idx">03</span>
-                                <div class="arch-node-main">
-                                    <span class="arch-node-name">Persistence &amp; realtime</span>
-                                    <span class="arch-node-detail">Relational schema, TypeORM, Pusher WebSockets</span>
-                                </div>
-                                <span class="arch-node-tag">PostgreSQL</span>
-                            </button>
-                            <button type="button" class="arch-node" data-arch="3" role="tab" aria-selected="false" onclick="selectArchNode(3, true)">
-                                <span class="arch-node-idx">04</span>
-                                <div class="arch-node-main">
-                                    <span class="arch-node-name">Field driver client</span>
-                                    <span class="arch-node-detail">Android APK delivery tracking and signatures</span>
-                                </div>
-                                <span class="arch-node-tag">Capacitor</span>
-                            </button>
-                        </div>
+                        <div class="arch-flow" id="arch-flow-list" role="tablist" aria-label="System layers"></div>
                     </div>
 
                     <div class="arch-inspector" id="arch-inspector" aria-live="polite">
-                        <span class="arch-spec" id="arch-spec">React 19 · TypeScript · Tailwind CSS · Vercel deployment</span>
-                        <a id="arch-action" href="https://oil-supply-and-delivery-management.vercel.app" target="_blank"
+                        <span class="arch-spec" id="arch-spec">PostgreSQL 16 · pgvector · FORCE RLS · 104-question eval suite</span>
+                        <a id="arch-action" href="https://ai-support-platform-dashboard.onrender.com" target="_blank"
                             rel="noopener noreferrer" class="arch-link">
                             Live demo
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -233,9 +206,9 @@
                     </div>
 
                     <div class="arch-footer">
-                        <span class="mono">Select a layer to inspect</span>
-                        <button type="button" class="arch-link" onclick="go('portfolio')">
-                            All 15 projects
+                        <span class="mono">Select a system or layer</span>
+                        <button type="button" class="arch-link" id="arch-all-btn" onclick="go('portfolio')">
+                            All 19 projects
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M5 12h14" />
@@ -320,72 +293,77 @@
 
                     <div class="about-right">
                         <div class="about-bio">
-                            <p data-f="a1" contenteditable="false">I'm Mir Eashan Zaman, a Computer Science &amp; Engineering student at American International University-Bangladesh (AIUB), focused on distributed backend APIs, enterprise web systems, cross-platform mobile apps, and interactive canvas engines.</p>
-                            <p data-f="a2" contenteditable="false">I design systems from database schema to client interface using NestJS, TypeORM, PostgreSQL, Next.js, and Capacitor. My work applies patterns such as Saga Orchestration, Strategy, Observer, and token-bucket rate limiting alongside real-time WebSocket workflows.</p>
-                            <p data-f="a3" contenteditable="false">Outside enterprise software, I build browser arcade games with custom physics and particle loops on the HTML5 Canvas API.</p>
+                            <p data-f="a1" contenteditable="false">I'm Mir Eashan Zaman, an 11th-semester Computer Science &amp; Engineering student at American International University-Bangladesh (AIUB), focused on multi-tenant SaaS, distributed backend APIs, autonomous AI agents, and verifiable security architecture.</p>
+                            <p data-f="a2" contenteditable="false">I engineer systems end to end with TypeScript, NestJS, Next.js, PostgreSQL (pgvector &amp; FORCE RLS), Redis, RabbitMQ, and Docker—applying Saga orchestration, CQRS/Event Sourcing, Ed25519 signing, and automated DevSecOps scanning (CodeQL, Gitleaks, Trivy, OWASP ZAP).</p>
+                            <p data-f="a3" contenteditable="false">Beyond enterprise and AI platforms, I build real-time Voice AI fraud defense (Twilio ConversationRelay), EVM/ZK supply-chain tools, esports draft organizers, and HTML5 Canvas games.</p>
                         </div>
 
                         <div class="cur-card">
                             <div class="cur-item">
                                 <label>Studying</label>
-                                <span data-f="cur1" contenteditable="false">BSc in CSE at AIUB</span>
+                                <span data-f="cur1" contenteditable="false">BSc in CSE · 11th Sem, AIUB</span>
                             </div>
                             <div class="cur-item">
                                 <label>Focus</label>
-                                <span data-f="cur2" contenteditable="false">Enterprise full-stack &amp; architecture</span>
+                                <span data-f="cur2" contenteditable="false">Distributed Systems, AI &amp; DevSecOps</span>
                             </div>
                             <div class="cur-item">
                                 <label>Status</label>
-                                <span data-f="cur3" contenteditable="false">Building &amp; shipping</span>
+                                <span data-f="cur3" contenteditable="false">28+ repos · Open to SWE roles</span>
                             </div>
                         </div>
 
                         <div class="stack-g">
                             <div class="stack-row">
-                                <span class="stack-lbl">Frontend</span>
+                                <span class="stack-lbl">Frontend &amp; Mobile</span>
                                 <div class="stack-badges">
-                                    <span class="badge">Next.js 16</span>
+                                    <span class="badge">Next.js 15/16</span>
                                     <span class="badge">React 19</span>
                                     <span class="badge">TypeScript</span>
-                                    <span class="badge">JavaScript</span>
                                     <span class="badge">Tailwind CSS</span>
+                                    <span class="badge">Shadow DOM</span>
                                     <span class="badge">Capacitor</span>
-                                    <span class="badge">HTML5</span>
-                                    <span class="badge">CSS3</span>
+                                    <span class="badge">PWA</span>
+                                    <span class="badge">Leaflet GIS</span>
                                 </div>
                             </div>
                             <div class="stack-row">
-                                <span class="stack-lbl">Backend</span>
+                                <span class="stack-lbl">Backend &amp; Data</span>
                                 <div class="stack-badges">
-                                    <span class="badge">NestJS</span>
-                                    <span class="badge">C#</span>
-                                    <span class="badge">.NET</span>
-                                    <span class="badge">PHP</span>
+                                    <span class="badge">NestJS 11</span>
                                     <span class="badge">Node.js</span>
-                                    <span class="badge">PostgreSQL</span>
-                                    <span class="badge">MySQL</span>
-                                    <span class="badge">TypeORM</span>
-                                    <span class="badge">Pusher WebSockets</span>
+                                    <span class="badge">PostgreSQL 16</span>
+                                    <span class="badge">pgvector + FORCE RLS</span>
+                                    <span class="badge">Redis</span>
+                                    <span class="badge">RabbitMQ</span>
+                                    <span class="badge">Socket.io</span>
+                                    <span class="badge">C# / .NET 10</span>
+                                    <span class="badge">Rust / Axum</span>
                                 </div>
                             </div>
                             <div class="stack-row">
-                                <span class="stack-lbl">Games</span>
+                                <span class="stack-lbl">AI &amp; Web3</span>
                                 <div class="stack-badges">
-                                    <span class="badge">Canvas API</span>
-                                    <span class="badge">Vanilla JS</span>
-                                    <span class="badge">Game physics</span>
-                                    <span class="badge">Particle systems</span>
+                                    <span class="badge">Claude API</span>
+                                    <span class="badge">Gemini API</span>
+                                    <span class="badge">RAG &amp; Evals</span>
+                                    <span class="badge">Twilio Voice AI</span>
+                                    <span class="badge">MCP</span>
+                                    <span class="badge">Solidity / ERC-721</span>
+                                    <span class="badge">Groth16 ZK</span>
+                                    <span class="badge">Ed25519 IBFT</span>
                                 </div>
                             </div>
                             <div class="stack-row">
-                                <span class="stack-lbl">Tools &amp; DevOps</span>
+                                <span class="stack-lbl">Security &amp; DevOps</span>
                                 <div class="stack-badges">
                                     <span class="badge">Docker</span>
-                                    <span class="badge">Git</span>
-                                    <span class="badge">GitHub</span>
                                     <span class="badge">GitHub Actions</span>
-                                    <span class="badge">Postman</span>
-                                    <span class="badge">VS Code</span>
+                                    <span class="badge">CodeQL</span>
+                                    <span class="badge">Trivy</span>
+                                    <span class="badge">OWASP ZAP</span>
+                                    <span class="badge">Gitleaks</span>
+                                    <span class="badge">Jest</span>
                                 </div>
                             </div>
                         </div>
@@ -406,9 +384,9 @@
                     <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter projects">
                         <div class="tab-indicator" id="tab-indicator" aria-hidden="true"></div>
                         <button type="button" class="tab on" role="tab" aria-selected="true" onclick="filterP('all',this)">All</button>
-                        <button type="button" class="tab" role="tab" aria-selected="false" onclick="filterP('enterprise',this)">Enterprise &amp; full-stack</button>
-                        <button type="button" class="tab" role="tab" aria-selected="false" onclick="filterP('management',this)">Management systems</button>
-                        <button type="button" class="tab" role="tab" aria-selected="false" onclick="filterP('game',this)">Games &amp; interactive</button>
+                        <button type="button" class="tab" role="tab" aria-selected="false" onclick="filterP('enterprise',this)">AI &amp; Enterprise</button>
+                        <button type="button" class="tab" role="tab" aria-selected="false" onclick="filterP('management',this)">Management &amp; .NET</button>
+                        <button type="button" class="tab" role="tab" aria-selected="false" onclick="filterP('game',this)">Games &amp; Interactive</button>
                     </div>
                     <div class="filter-right">
                         <div class="search-wrap">
@@ -420,7 +398,7 @@
                             <input type="search" id="proj-search" class="proj-search" placeholder="Filter by stack or name"
                                 aria-label="Filter projects by stack or name" />
                         </div>
-                        <span class="proj-count" id="proj-count">15 projects</span>
+                        <span class="proj-count" id="proj-count">19 projects</span>
                     </div>
                 </div>
                 <div class="proj-grid" id="proj-grid"></div>
@@ -489,14 +467,14 @@
                         </div>
                         <div class="tl">
                             <div class="tl-item exp">
-                                <div class="tl-date" data-f="ex1d" contenteditable="false">2024 – Present</div>
-                                <div class="tl-title" data-f="ex1t" contenteditable="false">Full-Stack &amp; Enterprise Software Engineer</div>
-                                <div class="tl-desc" data-f="ex1x" contenteditable="false">Architecting enterprise multi-tier logistics systems, distributed NestJS REST APIs, Next.js web applications, and Capacitor mobile clients with real-time telematics and WebSocket communication.</div>
+                                <div class="tl-date" data-f="ex1d" contenteditable="false">2025 – Present</div>
+                                <div class="tl-title" data-f="ex1t" contenteditable="false">AI, Distributed Systems &amp; Full-Stack Engineer</div>
+                                <div class="tl-desc" data-f="ex1x" contenteditable="false">Building multi-tenant AI SaaS (PostgreSQL pgvector + FORCE RLS, RabbitMQ Sagas, Claude RAG), Twilio Voice AI scam defense (KothaGuard), FinTechathon 2026 autonomous tuition payment agents, and Ed25519/EVM blockchain systems.</div>
                             </div>
                             <div class="tl-item exp">
-                                <div class="tl-date" data-f="ex2d" contenteditable="false">2022 – Present</div>
-                                <div class="tl-title" data-f="ex2t" contenteditable="false">Game &amp; Canvas Developer</div>
-                                <div class="tl-desc" data-f="ex2x" contenteditable="false">Engineering interactive browser arcade games, physics mechanics, and custom particle engines using the HTML5 Canvas API and JavaScript.</div>
+                                <div class="tl-date" data-f="ex2d" contenteditable="false">2024 – Present</div>
+                                <div class="tl-title" data-f="ex2t" contenteditable="false">Enterprise Full-Stack &amp; Mobile Engineer</div>
+                                <div class="tl-desc" data-f="ex2x" contenteditable="false">Architecting multi-portal supply-chain platforms (Next.js, NestJS, PostgreSQL, Redis, Pusher, Leaflet GIS, Capacitor Android) and .NET 10 / C# management applications alongside HTML5 Canvas games.</div>
                             </div>
                         </div>
                     </div>
@@ -677,6 +655,28 @@
         </button>
         <img id="lb-img" src="" alt="" />
         <div class="lb-cap" id="lb-cap"></div>
+    </div>
+
+    <div class="wf-backdrop" id="wf-backdrop" onclick="if(event.target===this) closeWorkflow()" role="dialog"
+        aria-modal="true" aria-label="Project architecture and workflow">
+        <div class="wf-modal" id="wf-modal">
+            <div class="wf-head">
+                <div>
+                    <span class="arch-kicker" id="wf-kicker">Architecture &amp; workflow</span>
+                    <h3 class="wf-title" id="wf-title">Project Workflow</h3>
+                </div>
+                <button type="button" class="icon-btn" onclick="closeWorkflow()" aria-label="Close workflow">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <p class="wf-summary" id="wf-summary"></p>
+            <div class="wf-steps" id="wf-steps"></div>
+            <div class="wf-actions" id="wf-actions"></div>
+        </div>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
