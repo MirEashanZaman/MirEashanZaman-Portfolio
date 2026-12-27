@@ -187,39 +187,96 @@ const ICONS = {
     play: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>`,
     github: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`,
     download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+    layers: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+    video: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="23 7 16 12 23 17 23 7"/></svg>`,
     close: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
     arrow: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`,
     sun: `<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`,
     moon: `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`
 };
 
-const ARCH_SPECS = [
-    {
-        spec: 'React 19 · TypeScript · Tailwind CSS · Vercel deployment',
-        label: 'Live demo',
-        href: 'https://oil-supply-and-delivery-management.vercel.app'
+const ARCH_SYSTEMS = {
+    'ai-support': {
+        title: 'AI Customer Support Platform',
+        kicker: 'Multi-Tenant B2B SaaS · Workflow',
+        nodes: [
+            { name: 'Zero-dependency Shadow DOM widget', detail: '1-line embeddable chat + Next.js 15 tenant console', tag: 'Next.js 15', spec: 'Neon PostgreSQL 16 · pgvector · FORCE RLS · Live multi-tenant demo', label: 'Live dashboard', href: 'https://ai-support-platform-dashboard.onrender.com' },
+            { name: '4-stage RabbitMQ ingestion Saga', detail: 'PDF/MD/TXT/URL chunking, retries, compensating rollback & DLQ', tag: 'RabbitMQ', spec: 'NestJS 11 · AMQP Dead-Letter Queue · Redis rate limiting', label: 'OpenAPI docs', href: 'https://ai-support-platform-api-w81t.onrender.com/api-docs' },
+            { name: 'Database-enforced tenant isolation', detail: 'PostgreSQL FORCE RLS with non-superuser role & pgvector', tag: 'pgvector', spec: '6 tenant-scoped tables · transaction-local tenant context', label: 'GitHub repo', href: 'https://github.com/MirEashanZaman/ai-support-platform' },
+            { name: 'Claude RAG & live human handoff', detail: 'Grounded citations, confidence gate, Socket.io & 104-Q eval suite', tag: 'Claude API', spec: 'CodeQL · Gitleaks · Trivy · OWASP ZAP automated CI scans', label: 'Demo video', href: 'https://youtu.be/4RMNgwlf0S0' }
+        ]
     },
-    {
-        spec: 'NestJS · Saga, Strategy, Observer & Facade patterns · Docker',
-        label: 'Backend repo',
-        href: 'https://github.com/MirEashanZaman/Oil-Supply-Delivery-Management-System-Backend'
+    'kothaguard': {
+        title: 'KothaGuard: Scam Shield',
+        kicker: 'Twilio Voice AI Hackathon · Workflow',
+        nodes: [
+            { name: 'Forwarded call interception', detail: 'Twilio Voice webhook + TwilioSignatureGuard verification', tag: 'Twilio Voice', spec: 'Solo Track 1 Voice AI Agent · Signature-verified call webhooks', label: 'GitHub repo', href: 'https://github.com/MirEashanZaman/KothaGuard-Scam-Shield' },
+            { name: 'Bangla Voice AI ConversationRelay', detail: 'Stalls fake bKash/Nagad/bank agents · DTMF 2 English fallback', tag: 'WSS Relay', spec: 'Real-time WebSocket prompt/interrupt stream via ConversationRelay', label: 'GitHub repo', href: 'https://github.com/MirEashanZaman/KothaGuard-Scam-Shield' },
+            { name: 'Live fraud scoring & DLP redaction', detail: '0–100 Gemini structured risk scoring + OTP/PIN redaction', tag: 'Gemini AI', spec: 'RiskScorerService · instant PII/PIN redaction before storage', label: 'GitHub repo', href: 'https://github.com/MirEashanZaman/KothaGuard-Scam-Shield' },
+            { name: 'Deduplicated SMS & live dashboard', detail: 'Triggers Twilio SMS alert at risk >= 75 + live Next.js feed', tag: 'Next.js', spec: 'Real-time transcript & risk telemetry streamed to dashboard', label: 'GitHub repo', href: 'https://github.com/MirEashanZaman/KothaGuard-Scam-Shield' }
+        ]
     },
-    {
-        spec: 'PostgreSQL · TypeORM migrations · Pusher realtime channels',
-        label: 'Frontend repo',
-        href: 'https://github.com/MirEashanZaman/oil-supply-and-delivery-management-system-frontend'
+    'teach-me-back': {
+        title: 'Teach Me Back + Cert Node',
+        kicker: 'Active-Recall CS & Ed25519 Node · Workflow',
+        nodes: [
+            { name: 'Active-recall CS workspace', detail: '16 curated CS topics, 0–100 scoring & misconception detection', tag: 'Next.js', spec: 'Instant concept feedback, follow-up prompts & snapshot rollback', label: 'Live demo', href: 'https://teach-me-back.vercel.app/' },
+            { name: 'Optional Rust evaluation API', detail: 'High-throughput Axum evaluation service for concept grading', tag: 'Rust / Axum', spec: 'Decoupled evaluation service with deterministic scoring', label: 'GitHub repo', href: 'https://github.com/MirEashanZaman/Teach-Me-Back' },
+            { name: 'Permissioned IBFT cert blockchain', detail: '4-validator IBFT consensus + dual-approval governance', tag: 'Ed25519', spec: 'Fail-closed RFC 8785 release sealing & pinned public keys', label: 'GitHub repo', href: 'https://github.com/MirEashanZaman/Teach-Me-Back' },
+            { name: 'PostgreSQL 16 audit hardening', detail: 'Ambiguous-commit & backend-termination fault tests in CI', tag: 'Postgres 16', spec: 'Phase 6 pre-audit hardening with SQLite/PostgreSQL storage', label: 'Live demo', href: 'https://teach-me-back.vercel.app/' }
+        ]
     },
-    {
-        spec: 'Capacitor Android build · Offline-friendly e-POD & GPS tracking',
-        label: 'Download APK',
-        href: 'https://drive.google.com/file/d/17powG4Vv6PfM3D-qfFs0M61HPuJGXPQc/view?usp=drive_link'
+    'oil-supply': {
+        title: 'Oil Supply & Delivery Platform',
+        kicker: 'Enterprise Supply-Chain · Workflow',
+        nodes: [
+            { name: '5-portal dispatch & GIS radar', detail: 'Customer, Admin, Dealer, Supplier & Deliveryman portals', tag: 'Next.js 15', spec: 'React 19 · Leaflet GIS routes · ISO 9001/BOL invoicing · PWA', label: 'Live demo', href: 'https://oil-supply-and-delivery-management.vercel.app' },
+            { name: 'Saga order & inventory ERP API', detail: 'Compensating rollbacks, RabbitMQ queues & Redis rate limits', tag: 'NestJS 11', spec: 'Saga, Strategy, Observer & Facade patterns · Docker Compose', label: 'Backend repo', href: 'https://github.com/MirEashanZaman/Oil-Supply-Delivery-Management-System-Backend' },
+            { name: 'Persistence, Pusher & RAG', detail: 'PostgreSQL + TypeORM + live Pusher WebSockets + compliance RAG', tag: 'PostgreSQL', spec: 'HttpOnly cookies · Helmet CSP · XSS sanitization', label: 'Frontend repo', href: 'https://github.com/MirEashanZaman/oil-supply-and-delivery-management-system-frontend' },
+            { name: 'Field driver Android client', detail: 'Capacitor Android APK with e-POD signatures & GPS tracking', tag: 'Capacitor', spec: 'Installable PWA + packaged Android APK for field drivers', label: 'Download APK', href: 'https://drive.google.com/file/d/17powG4Vv6PfM3D-qfFs0M61HPuJGXPQc/view?usp=drive_link' }
+        ]
     }
-];
+};
 
+let currentArchSys = 'ai-support';
 let archIndex = 0;
 let archPaused = false;
 let archTimer = null;
 let archProgressAnim = null;
+
+function renderArchNodes() {
+    const sys = ARCH_SYSTEMS[currentArchSys] || ARCH_SYSTEMS['ai-support'];
+    const titleEl = document.getElementById('arch-panel-title');
+    const kickerEl = document.getElementById('arch-kicker');
+    const listEl = document.getElementById('arch-flow-list');
+    if (titleEl) titleEl.textContent = sys.title;
+    if (kickerEl) kickerEl.textContent = sys.kicker;
+    if (!listEl) return;
+
+    listEl.innerHTML = sys.nodes.map((n, i) => `
+        <button type="button" class="arch-node${i === 0 ? ' selected' : ''}" data-arch="${i}" role="tab" aria-selected="${i === 0}" onclick="selectArchNode(${i}, true)">
+            <span class="arch-node-idx">0${i + 1}</span>
+            <div class="arch-node-main">
+                <span class="arch-node-name">${esc(n.name)}</span>
+                <span class="arch-node-detail">${esc(n.detail)}</span>
+            </div>
+            <span class="arch-node-tag">${esc(n.tag)}</span>
+        </button>
+    `).join('');
+}
+
+window.selectArchSystem = function (key) {
+    if (!ARCH_SYSTEMS[key]) return;
+    currentArchSys = key;
+    document.querySelectorAll('.arch-sys-tab').forEach(btn => {
+        const active = btn.dataset.sys === key;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+    });
+    renderArchNodes();
+    selectArchNode(0, true);
+    runMotion('#arch-flow-list .arch-node', { opacity: [0, 1], x: [18, 0] }, { duration: 0.32, delay: motionStagger ? motionStagger(0.045) : 0, ease: [0.16, 1, 0.3, 1] });
+};
 
 function restartArchProgress() {
     const bar = document.getElementById('arch-progress');
@@ -230,19 +287,20 @@ function restartArchProgress() {
         return;
     }
     if (motionAnimate) {
-        archProgressAnim = motionAnimate(bar, { scaleX: [0, 1] }, { duration: 4.5, easing: 'linear' });
+        archProgressAnim = motionAnimate(bar, { scaleX: [0, 1] }, { duration: 4.5, ease: 'linear' });
     }
 }
 
 window.selectArchNode = function (index, userTriggered = false) {
-    archIndex = index;
+    const sys = ARCH_SYSTEMS[currentArchSys] || ARCH_SYSTEMS['ai-support'];
+    archIndex = index % sys.nodes.length;
     const nodes = document.querySelectorAll('.arch-node');
     nodes.forEach((node, i) => {
-        const active = i === index;
+        const active = i === archIndex;
         node.classList.toggle('selected', active);
         node.setAttribute('aria-selected', String(active));
     });
-    const data = ARCH_SPECS[index] || ARCH_SPECS[0];
+    const data = sys.nodes[archIndex] || sys.nodes[0];
     const specEl = document.getElementById('arch-spec');
     const actionEl = document.getElementById('arch-action');
     if (specEl) specEl.textContent = data.spec;
@@ -252,7 +310,7 @@ window.selectArchNode = function (index, userTriggered = false) {
     }
     const inspector = document.getElementById('arch-inspector');
     if (inspector) {
-        runMotion(inspector, { opacity: [0.35, 1], y: [6, 0] }, { duration: 0.26, easing: [0.22, 1, 0.36, 1] });
+        runMotion(inspector, { opacity: [0.35, 1], y: [6, 0] }, { duration: 0.26, ease: [0.22, 1, 0.36, 1] });
     }
     if (userTriggered) {
         resetArchCycle();
@@ -269,11 +327,14 @@ function resetArchCycle() {
         if (archPaused || document.hidden) return;
         const homeActive = document.getElementById('page-home')?.classList.contains('active');
         if (!homeActive) return;
-        selectArchNode((archIndex + 1) % ARCH_SPECS.length, false);
+        const sys = ARCH_SYSTEMS[currentArchSys] || ARCH_SYSTEMS['ai-support'];
+        selectArchNode((archIndex + 1) % sys.nodes.length, false);
     }, 4500);
 }
 
 function initArchLivePanel() {
+    renderArchNodes();
+    selectArchNode(0, false);
     const panel = document.getElementById('arch-panel');
     if (panel) {
         panel.addEventListener('pointerenter', () => {
@@ -309,57 +370,158 @@ function initArchLivePanel() {
 
 const DEFAULT_PROJECTS = [
     {
-        id: 'p_oil_fe',
-        cat: 'enterprise',
-        name: 'Oil Supply & Delivery Platform (Frontend)',
-        desc: 'Next.js 16 + React 19 + TypeScript enterprise web app with real-time GPS telematics, live dispatch radar, automated tax invoicing (ISO 9001/BOL), e-POD signature verification, and Pusher WebSockets.',
-        stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Pusher', 'Capacitor'],
-        link: 'https://oil-supply-and-delivery-management.vercel.app',
-        gh: 'https://github.com/MirEashanZaman/oil-supply-and-delivery-management-system-frontend',
-        apk: 'https://drive.google.com/file/d/17powG4Vv6PfM3D-qfFs0M61HPuJGXPQc/view?usp=drive_link'
-    },
-    {
-        id: 'p_oil_be',
-        cat: 'enterprise',
-        name: 'Oil Supply & Delivery ERP (Backend API)',
-        desc: 'Distributed enterprise REST backend designed with NestJS, PostgreSQL & TypeORM. Implements Saga Orchestration, Strategy, Observer, Facade design patterns, token-bucket rate limiting, and automated test suites.',
-        stack: ['NestJS', 'PostgreSQL', 'TypeORM', 'TypeScript', 'Docker', 'Design Patterns'],
-        link: '',
-        gh: 'https://github.com/MirEashanZaman/Oil-Supply-Delivery-Management-System-Backend'
-    },
-    {
         id: 'p_ai_support',
         cat: 'enterprise',
         name: 'AI Customer Support Platform (Multi-Tenant B2B)',
-        desc: 'Multi-tenant B2B AI customer support platform featuring PostgreSQL pgvector with Row-Level Security (RLS), RabbitMQ ingestion sagas, Claude RAG citations, Shadow-DOM embeddable widget, and Socket.io live human handoff.',
-        stack: ['TypeScript', 'PostgreSQL', 'pgvector', 'RabbitMQ', 'Socket.io', 'Claude RAG'],
+        metric: 'FORCE RLS · 104-Q Eval · CodeQL/Trivy/ZAP CI',
+        desc: 'Multi-tenant B2B AI customer support SaaS on Neon PostgreSQL 16 (pgvector + FORCE RLS), 4-stage RabbitMQ ingestion Sagas with DLQ, Claude RAG citations, zero-dependency Shadow DOM widget, and Socket.io live human handoff.',
+        stack: ['NestJS 11', 'Next.js 15', 'PostgreSQL', 'pgvector', 'RabbitMQ', 'Claude API', 'Socket.io'],
+        link: 'https://ai-support-platform-dashboard.onrender.com',
+        video: 'https://youtu.be/4RMNgwlf0S0',
+        gh: 'https://github.com/MirEashanZaman/ai-support-platform',
+        workflow: [
+            { title: 'Tenant-isolated ingestion', desc: 'Businesses upload PDF, Markdown, TXT, or URLs; PostgreSQL FORCE ROW LEVEL SECURITY isolates 6 tenant-scoped tables via a non-superuser role.' },
+            { title: '4-stage RabbitMQ Saga', desc: 'Asynchronous chunking, embedding, and indexing pipeline with compensating rollbacks, exponential retries, and Dead-Letter Queue routing.' },
+            { title: 'Grounded Claude RAG + Eval Suite', desc: 'Answers strictly from tenant embeddings with source citations, a confidence gate, and a 104-question evaluation suite testing prompt injection and safe escalation.' },
+            { title: 'Shadow DOM Widget & DevSecOps CI', desc: '1-line embeddable widget with Socket.io human-agent handoff, Redis rate limits, and automated CodeQL, Gitleaks, Trivy, and OWASP ZAP scans.' }
+        ]
+    },
+    {
+        id: 'p_kothaguard',
+        cat: 'enterprise',
+        name: 'KothaGuard: Scam Shield (Twilio Voice AI)',
+        metric: 'Twilio Voice AI Hackathon · Live Bangla Guard',
+        desc: 'AI phone bodyguard that answers suspicious mobile-banking calls in natural Bangla via Twilio ConversationRelay (DTMF 2 English fallback), stalls fake bKash/Nagad scammers, scores risk 0–100 live with Gemini, redacts OTP/PINs, and texts instant alerts.',
+        stack: ['TypeScript', 'NestJS', 'Twilio Voice', 'WebSockets', 'Gemini AI', 'Next.js'],
         link: '',
-        gh: 'https://github.com/MirEashanZaman/ai-support-platform'
+        gh: 'https://github.com/MirEashanZaman/KothaGuard-Scam-Shield',
+        workflow: [
+            { title: 'Call Forwarding & Signature Verification', desc: 'Suspicious calls forward to a dedicated Twilio number; TwilioSignatureGuard validates incoming /voice and /status webhooks.' },
+            { title: 'Bangla ConversationRelay Stream', desc: 'WSS /relay gateway streams real-time speech prompts and interrupts, stalling fraudsters in natural Bangla with instant DTMF 2 English fallback.' },
+            { title: 'Live Risk Scoring & DLP Redaction', desc: 'Gemini structured output scores fraud risk 0–100 in real time while DLP redaction scrubs exposed PINs or OTPs before persistence.' },
+            { title: 'Alerting & Monitoring Dashboard', desc: 'Risk >= 75 triggers deduplicated Twilio SMS alerts with audit logging while streaming live transcripts and risk telemetry to Next.js.' }
+        ]
+    },
+    {
+        id: 'p_teach_me_back',
+        cat: 'enterprise',
+        name: 'Teach Me Back + Ed25519 Cert Node',
+        metric: '4-Validator IBFT · RFC 8785 · Rust/Axum',
+        desc: 'Active-recall CS learning workspace (16 curated topics, 0–100 concept scoring, misconception detection) paired with an independent audit-grade permissioned Ed25519 certificate blockchain node, PostgreSQL 16 hardening, and optional Rust/Axum API.',
+        stack: ['Next.js', 'React', 'Rust', 'Axum', 'Ed25519', 'PostgreSQL 16', 'IBFT'],
+        link: 'https://teach-me-back.vercel.app/',
+        gh: 'https://github.com/MirEashanZaman/Teach-Me-Back',
+        workflow: [
+            { title: 'Active-Recall Concept Evaluation', desc: 'Learners explain 16 CS topics in their own words and receive 0–100 scoring, misconception detection, uncovered concept feedback, and targeted follow-ups.' },
+            { title: 'Rust + Axum Evaluation Service', desc: 'Optional high-throughput Rust/Axum backend handles deterministic grading and snapshot rollbacks.' },
+            { title: 'Permissioned IBFT Certificate Node', desc: 'Self-hosted 4-validator IBFT consensus node with Ed25519 signing, dual-approval governance, and fail-closed RFC 8785 release sealing.' },
+            { title: 'Pre-Audit PostgreSQL 16 Hardening', desc: 'Verified with out-of-band pinned public keys, real PostgreSQL backend termination and ambiguous-commit fault tests, and pinned CI.' }
+        ]
     },
     {
         id: 'p_tuition_agent',
         cat: 'enterprise',
         name: 'Student Tuition Payment Agent (FinTechathon 2026)',
-        desc: 'Autonomous AI agent for paying foreign university tuition from Bangladesh (BDT) with READ_ONLY/DRAFT/EXECUTE guardrails, Saga rollbacks, step-up 2FA verification, and automated PDF payment certificates.',
-        stack: ['TypeScript', 'Next.js', 'AI Agents', 'Saga Pattern', '2FA', 'FinTech'],
-        link: '',
-        gh: 'https://github.com/MirEashanZaman/student-tuition-payment-agent'
+        metric: 'WeBank International Track · Live PWA',
+        desc: 'Autonomous AI cross-border financial assistant for paying foreign university tuition from Bangladesh (BDT) with READ_ONLY/DRAFT/EXECUTE permission guardrails, multi-objective route ranking, Saga rollbacks, step-up OTP 2FA, and PDF certificates.',
+        stack: ['NestJS', 'Next.js', 'TypeScript', 'Gemini API', 'PostgreSQL', 'PWA'],
+        link: 'https://student-tuition-payment-agent.vercel.app/',
+        video: 'https://drive.google.com/drive/folders/1lggYZhSiE72cKdziaNC_jzMLKfl3iRHt?usp=drive_link',
+        gh: 'https://github.com/MirEashanZaman/student-tuition-payment-agent',
+        workflow: [
+            { title: 'Intent & Deadline Analysis', desc: 'Agent parses tuition invoices, tracks payment deadlines, and ranks cross-border BDT remittance routes across fees, FX spread, and settlement speed.' },
+            { title: '3-Tier Permission Guardrails', desc: 'Enforces strict READ_ONLY, DRAFT, and EXECUTE policy boundaries so the LLM can never move funds autonomously.' },
+            { title: 'Step-Up OTP 2FA & Saga Rollback', desc: 'High-risk transfers require scrypt-verified step-up OTP 2FA and run inside a compensating Saga that rolls back partial states on failure.' },
+            { title: 'Verifiable PDF Payment Certificates', desc: 'Generates cryptographically verifiable PDF receipts and deploys as an installable PWA on Vercel, Render, and Neon PostgreSQL.' }
+        ]
     },
     {
         id: 'p_pharma',
         cat: 'enterprise',
-        name: 'PharmaTrace (Blockchain Supply-Chain Platform)',
-        desc: 'Blockchain pharmaceutical track-and-trace platform with a NestJS Event Sourcing, CQRS, and Saga custody handover backend, Solidity ERC-721 burn-on-dispense & escrow smart contracts, and a Next.js frontend.',
-        stack: ['Next.js', 'NestJS', 'Solidity', 'PostgreSQL', 'CQRS', 'WebSockets'],
+        name: 'PharmaTrace-ES (Blockchain Track-and-Trace)',
+        metric: '158 Backend + 95 Contract Tests · Groth16 ZK',
+        desc: 'Decentralized pharmaceutical provenance platform with a NestJS 11 Event Sourcing, CQRS, and Saga custody handover backend, 11 Solidity smart contracts (ERC-721 digital twins, escrow, ERC-4337), Groth16 ZK temperature proofs, and Next.js 14 console.',
+        stack: ['NestJS 11', 'Next.js 14', 'Solidity', 'Hardhat', 'Groth16 ZK', 'PostgreSQL', 'CQRS'],
         link: '',
-        gh: 'https://github.com/MirEashanZaman/pharma-trace'
+        gh: 'https://github.com/MirEashanZaman/pharma-trace',
+        workflow: [
+            { title: 'GS1 Serialization & On-Chain Minting', desc: 'Factory batches receive GS1 EPCIS 2.0 / DataMatrix IDs and ERC-721 digital twins with Merkle batch attestations across 11 Solidity contracts.' },
+            { title: 'Event-Sourced CQRS & Saga Handovers', desc: 'NestJS 11 backend coordinates 6 role-based stakeholder portals with immutable SHA-256 hash-chained audit ledgers and custody escrow.' },
+            { title: 'Groth16 ZK Cold-Chain Proofs', desc: 'Zero-knowledge temperature compliance proofs with nullifier replay protection verify cold-chain integrity without leaking raw sensor logs.' },
+            { title: 'Burn-on-Dispense & Automated Verification', desc: 'Patient dispense burns the ERC-721 token to prevent counterfeiting, backed by 158 backend and 95 smart-contract tests passing.' }
+        ]
+    },
+    {
+        id: 'p_oil_fe',
+        cat: 'enterprise',
+        name: 'Oil Supply & Delivery Platform (Frontend + APK)',
+        metric: '5 Portals · Live App + Android APK',
+        desc: 'Next.js 15 + React 19 enterprise petroleum distribution platform with 5 role-based portals, Leaflet GIS fleet radar, automated ISO 9001/BOL invoicing, e-POD signature verification, compliance RAG, installable PWA, and Capacitor Android APK.',
+        stack: ['Next.js 15', 'React 19', 'TypeScript', 'Leaflet GIS', 'Pusher', 'Capacitor'],
+        link: 'https://oil-supply-and-delivery-management.vercel.app',
+        gh: 'https://github.com/MirEashanZaman/oil-supply-and-delivery-management-system-frontend',
+        apk: 'https://drive.google.com/file/d/17powG4Vv6PfM3D-qfFs0M61HPuJGXPQc/view?usp=drive_link',
+        workflow: [
+            { title: '5 Role-Based Operational Portals', desc: 'Dedicated RBAC workflows for Customer, Super Admin, Dealer, Supplier, and Deliveryman with HttpOnly cookie auth.' },
+            { title: 'Live GIS Dispatch & Pusher Telemetry', desc: 'Leaflet depot/route maps and Pusher WebSockets stream real-time fleet positions and order state changes.' },
+            { title: 'ISO 9001/BOL Invoicing & Compliance RAG', desc: 'Automated Bill of Lading invoicing paired with a RAG assistant for petroleum compliance queries.' },
+            { title: 'PWA & Capacitor Android Delivery App', desc: 'Packaged with Capacitor for field drivers to capture electronic proof-of-delivery (e-POD) signatures on Android.' }
+        ]
+    },
+    {
+        id: 'p_oil_be',
+        cat: 'enterprise',
+        name: 'Oil Supply & Delivery ERP (Backend API)',
+        metric: 'Saga + RabbitMQ + Redis Rate Limits',
+        desc: 'Distributed NestJS 11 + PostgreSQL + TypeORM REST backend with Saga-based order, inventory, payment, and delivery workflows, RabbitMQ async dispatch queues, Redis caching & rate limiting, and Helmet/XSS security.',
+        stack: ['NestJS 11', 'PostgreSQL', 'Redis', 'RabbitMQ', 'TypeORM', 'Docker'],
+        link: '',
+        gh: 'https://github.com/MirEashanZaman/Oil-Supply-Delivery-Management-System-Backend',
+        workflow: [
+            { title: 'Order & Payment Saga Orchestrator', desc: 'Coordinates multi-step order placement, depot inventory reservation, and payment capture with compensating rollbacks.' },
+            { title: 'RabbitMQ Async Dispatch', desc: 'Decouples dispatch notifications, invoice generation, and inventory ledger updates through durable AMQP queues.' },
+            { title: 'Redis Caching & Token-Bucket Guards', desc: 'Protects API endpoints with Redis-backed rate limiting and fast response caching.' },
+            { title: 'Defense-in-Depth API Security', desc: 'Enforces RBAC, XSS sanitization, Helmet HSTS/CSP headers, and HttpOnly cookie rotation.' }
+        ]
+    },
+    {
+        id: 'p_fearless',
+        cat: 'enterprise',
+        name: 'Fearless Draft Organizer (Esports Tool)',
+        metric: 'Live App · 20-Step Bo3/Bo5 Draft Engine',
+        desc: 'Standalone League of Legends Bo3/Bo5 Fearless Draft organizer for coaches, analysts, and broadcast rooms supporting 20-step tournament order, SOFT & HARD Fearless lock rules, role search, AD/AP/Tank composition balance, and coach notes.',
+        stack: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'State Machine'],
+        link: 'https://fearless-draft-organizer.vercel.app',
+        gh: 'https://github.com/MirEashanZaman/fearless-draft-organizer',
+        workflow: [
+            { title: '20-Step Tournament State Machine', desc: 'Drives authentic Ban 1 -> Pick 1 -> Ban 2 -> Pick 2 order with live active-slot tracking.' },
+            { title: 'SOFT & HARD Fearless Lock Engine', desc: 'Automatically enforces global (HARD) or team-scoped (SOFT) champion pick locks across Bo3/Bo5 series.' },
+            { title: 'Real-Time Roster Filtering', desc: 'Instant champion search and role filters (Top, Jg, Mid, Bot, Sup) with clear Available/Banned/Locked states.' },
+            { title: 'Composition & Broadcast Analytics', desc: 'Computes live Blue vs. Red damage split (AD/AP/Hybrid/Tank), engage counts, and persisted coach notes.' }
+        ]
+    },
+    {
+        id: 'p_ecommerce_net10',
+        cat: 'management',
+        name: 'E-Commerce Web Application (.NET 10)',
+        metric: '.NET 10 · EF Core 10 · ASP.NET Identity',
+        desc: 'Collaborative ASP.NET Core MVC e-commerce platform targeting .NET 10 with Entity Framework Core 10, SQL Server, ASP.NET Core Identity authentication, catalog & cart management, checkout flow, and order status tracking.',
+        stack: ['C#', '.NET 10', 'ASP.NET Core MVC', 'EF Core 10', 'SQL Server'],
+        link: '',
+        gh: 'https://github.com/MirEashanZaman/E-Commerce-web-application',
+        workflow: [
+            { title: 'ASP.NET Core Identity Auth', desc: 'Handles user registration, login, and role-based session security via ApplicationUser and Identity EF Core.' },
+            { title: 'Catalog & Cart Controllers', desc: 'MVC controllers and Razor views manage categories, products, and persistent ShoppingCartItem sessions.' },
+            { title: 'Checkout & Order Pipeline', desc: 'Processes validated CheckoutViewModel orders into transactional Order and OrderItem records.' },
+            { title: 'EF Core 10 Migrations & Seeding', desc: 'Code-first AppDbContext migrations and DbInitializer seed initial catalog and roles on SQL Server.' }
+        ]
     },
     {
         id: 'p_car',
         cat: 'management',
         name: 'Car Showroom Management System',
-        desc: 'Desktop management system built in C# for automotive showrooms to manage car inventory, customer financing contracts, sales transactions, and reporting.',
-        stack: ['C#', '.NET', 'SQL Server', 'Desktop UI'],
+        desc: 'Role-based C# WinForms desktop application with an ADO.NET data layer for automotive showrooms to manage car inventory, EMI installment plans, customer contracts, and invoicing.',
+        stack: ['C#', 'WinForms', 'ADO.NET', 'SQL Server'],
         link: '',
         gh: 'https://github.com/MirEashanZaman/Car-Showroom-Management-System'
     },
@@ -376,8 +538,8 @@ const DEFAULT_PROJECTS = [
         id: 'p_blood',
         cat: 'management',
         name: 'Blood Bridge (Donor Matching Platform)',
-        desc: 'Emergency blood donor connection system with geo-lookup, rapid recipient alerts, blood group inventory tracking, and request handling.',
-        stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap'],
+        desc: 'MVC blood bank platform for 4 roles with automatic donor eligibility and unit expiry rules, low-stock alerts across 8 blood groups, and emergency request workflows.',
+        stack: ['PHP', 'MySQL', 'JavaScript', 'MVC'],
         link: '',
         gh: 'https://github.com/MirEashanZaman/Blood_Bridge'
     },
@@ -385,8 +547,8 @@ const DEFAULT_PROJECTS = [
         id: 'p_hotel',
         cat: 'management',
         name: 'Hotel Management System',
-        desc: 'Hospitality management web application managing dynamic room allocations, guest check-in/out workflows, invoice billing, and revenue analytics.',
-        stack: ['PHP', 'MySQL', 'JavaScript', 'CSS3'],
+        desc: 'Hospitality MVC application with role-specific dashboards for administrators, reception staff, and guests, managing room lifecycles, service requests, and automated invoices.',
+        stack: ['PHP', 'MySQL', 'JavaScript', 'REST API'],
         link: '',
         gh: 'https://github.com/MirEashanZaman/Hotel-Management-System'
     },
@@ -394,7 +556,7 @@ const DEFAULT_PROJECTS = [
         id: 'p_pharmacy_pos',
         cat: 'management',
         name: 'Pharmacy POS & Inventory System',
-        desc: 'Full-featured pharmacy POS and inventory management platform tracking stock levels, drug expiration warnings, and prescription orders.',
+        desc: 'Full-featured pharmacy POS platform with prescription upload/approval workflows, batch-level stock expiry alerts, and checkout with PDF invoices.',
         stack: ['PHP', 'MySQL', 'JavaScript', 'HTML5'],
         link: '',
         gh: 'https://github.com/MirEashanZaman/Pharmacy_Management_System'
@@ -403,25 +565,27 @@ const DEFAULT_PROJECTS = [
         id: 'p_travel',
         cat: 'management',
         name: 'Travel Guide & Itinerary Planner',
-        desc: 'Destination exploration and itinerary booking web app connecting tourists with certified local guides and custom trip schedules.',
-        stack: ['PHP', 'MySQL', 'JavaScript', 'CSS3'],
+        desc: 'Travel itinerary platform with AJAX search, budget estimators, and an admin approval workflow for Scout-submitted local guides.',
+        stack: ['PHP', 'MySQL', 'AJAX', 'CSS3'],
         link: '',
         gh: 'https://github.com/MirEashanZaman/Travel-Guide'
     },
     {
         id: 'p_chess',
         cat: 'game',
-        name: 'Chess Master (Interactive Engine)',
-        desc: 'Full browser-based chess engine with move validation rules, legal move highlighting, check & checkmate detection, and state tracking.',
-        stack: ['JavaScript', 'HTML5', 'CSS3', 'Game Logic'],
+        name: 'Chess Master (Minimax AI Engine)',
+        metric: 'Live Game · Minimax AI',
+        desc: 'Full browser-based chess engine in vanilla JavaScript featuring minimax-based AI, legal move validation, check/checkmate detection, and complete game-state management.',
+        stack: ['JavaScript', 'Minimax AI', 'HTML5', 'CSS3'],
         link: 'https://chess-master-play.netlify.app/',
         gh: 'https://github.com/MirEashanZaman/Chess-Master'
     },
     {
         id: 'p_neon',
         cat: 'game',
-        name: 'Neon Strike (Arcade Shooter)',
-        desc: 'Fast-paced arcade shooter built on HTML5 Canvas API featuring dynamic particle effects, progressive difficulty, and responsive controls.',
+        name: 'Neon Strike (2D Arcade Shooter)',
+        metric: 'Live Game · Bosses & Touch Controls',
+        desc: 'Fast-paced 2D HTML5 Canvas arcade shooter featuring multiple enemy types, boss encounters, power-ups, dynamic particle physics, and mobile touch controls.',
         stack: ['HTML5 Canvas', 'Vanilla JS', 'Particle Physics'],
         link: 'https://neon-strike01.netlify.app/',
         gh: 'https://github.com/MirEashanZaman/Neon-Strike'
@@ -430,7 +594,7 @@ const DEFAULT_PROJECTS = [
         id: 'p_snake',
         cat: 'game',
         name: 'Classic Retro Snake',
-        desc: 'Retro arcade snake game with responsive keyboard/touch grid mechanics, smooth animation frame loop, and persistent high score tracking.',
+        desc: 'Retro arcade snake game rebuilt with progressive difficulty, responsive keyboard/touch grid mechanics, smooth animation loop, and persistent high score tracking.',
         stack: ['JavaScript', 'HTML5 Canvas', 'Retro Audio'],
         link: 'https://snake-game-nostalgia.netlify.app/',
         gh: 'https://github.com/MirEashanZaman/Snake'
@@ -439,7 +603,7 @@ const DEFAULT_PROJECTS = [
         id: 'p_sky',
         cat: 'game',
         name: 'Sky Dasher (Endless Runner)',
-        desc: 'Dynamic endless runner game with procedural obstacle generation, physics-based jumping arcs, score milestones, and layered backgrounds.',
+        desc: 'Browser-based endless runner with procedural obstacle generation, custom physics and jumping arcs, score milestones, and layered backgrounds.',
         stack: ['HTML5 Canvas', 'JavaScript', 'Game Physics'],
         link: 'https://sky-dasher.netlify.app/',
         gh: 'https://github.com/MirEashanZaman/sky-dasher'
@@ -447,10 +611,10 @@ const DEFAULT_PROJECTS = [
 ];
 
 const DEFAULT_CERTS = [
-    { id: 'c1', name: 'Software Engineering & Enterprise Architecture', issuer: 'AIUB', date: '2025', link: '#', lbl: 'AIUB' },
-    { id: 'c2', name: 'Full-Stack Web Development & Modern JavaScript', issuer: 'Web Tech', date: '2025', link: '#', lbl: 'WBT' },
-    { id: 'c3', name: 'Object-Oriented Programming in C# & .NET', issuer: 'AIUB', date: '2024', link: '#', lbl: '.NET' },
-    { id: 'c4', name: 'Relational Database Design & Distributed Systems', issuer: 'RDBMS', date: '2024', link: '#', lbl: 'SQL' }
+    { id: 'c1', name: 'Claude API, RAG & Model Context Protocol (MCP)', issuer: 'Anthropic', date: '2026', link: 'https://github.com/MirEashanZaman', lbl: 'AI' },
+    { id: 'c2', name: 'Cloud, Security & .NET Engineering Path', issuer: 'Microsoft Learn', date: '2026', link: 'https://learn.microsoft.com/en-us/users/mireashanzaman-0225/', lbl: 'MSFT' },
+    { id: 'c3', name: 'Cloud Architecture & Modern Web Tooling', issuer: 'Google', date: '2025', link: 'https://learn.microsoft.com/en-us/users/mireashanzaman-0225/', lbl: 'GCP' },
+    { id: 'c4', name: 'Relational Database Design & Distributed Systems', issuer: 'Oracle / AIUB', date: '2025', link: 'https://learn.microsoft.com/en-us/users/mireashanzaman-0225/', lbl: 'SQL' }
 ];
 
 let editing = false;
@@ -912,7 +1076,7 @@ async function loadFieldsFromCloud() {
                             if (v === 'management' || v === 'desktop') return 'management';
                             return 'enterprise';
                         };
-                        const hasCurrentFlagships = cloudList.some(p => p.id === 'p_ai_support') && cloudList.some(p => p.cat === 'enterprise');
+                        const hasCurrentFlagships = cloudList.some(p => p.id === 'p_kothaguard') && cloudList.some(p => p.cat === 'enterprise');
                         if (hasCurrentFlagships) {
                             projects = cloudList.map(p => ({ ...p, cat: normCat(p.cat) }));
                         } else {
@@ -1349,10 +1513,57 @@ function updateHeroStats(list) {
     const total = document.getElementById('stat-total');
     const ent = document.getElementById('stat-ent');
     const games = document.getElementById('stat-games');
+    const allBtn = document.getElementById('arch-all-btn');
     if (total) total.textContent = String(list.length);
     if (ent) ent.textContent = String(list.filter(p => p.cat === 'enterprise').length);
     if (games) games.textContent = String(list.filter(p => p.cat === 'game').length);
+    if (allBtn) allBtn.innerHTML = `All ${list.length} projects ${ICONS.arrow}`;
 }
+
+window.openWorkflow = function (id) {
+    const list = (projects && projects.length) ? projects : DEFAULT_PROJECTS;
+    const p = list.find(item => item.id === id);
+    if (!p || !p.workflow) return;
+
+    const backdrop = document.getElementById('wf-backdrop');
+    const modal = document.getElementById('wf-modal');
+    if (!backdrop || !modal) return;
+
+    document.getElementById('wf-kicker').textContent = p.metric || 'Architecture & workflow';
+    document.getElementById('wf-title').textContent = p.name;
+    document.getElementById('wf-summary').textContent = p.desc;
+
+    const stepsEl = document.getElementById('wf-steps');
+    stepsEl.innerHTML = p.workflow.map((step, i) => `
+        <div class="wf-step">
+            <span class="wf-step-num">0${i + 1}</span>
+            <div>
+                <div class="wf-step-title">${esc(step.title)}</div>
+                <div class="wf-step-desc">${esc(step.desc)}</div>
+            </div>
+        </div>
+    `).join('');
+
+    let actions = '';
+    const liveHref = safeUrl(p.link);
+    const ghHref = safeUrl(p.gh);
+    const videoHref = safeUrl(p.video);
+    const apkHref = safeUrl(p.apk);
+    if (liveHref) actions += `<a href="${esc(liveHref)}" target="_blank" rel="noopener noreferrer" class="proj-link primary">${ICONS.play}Live demo</a>`;
+    if (videoHref) actions += `<a href="${esc(videoHref)}" target="_blank" rel="noopener noreferrer" class="proj-link">${ICONS.video}Demo video</a>`;
+    if (ghHref) actions += `<a href="${esc(ghHref)}" target="_blank" rel="noopener noreferrer" class="proj-link">${ICONS.github}GitHub</a>`;
+    if (apkHref) actions += `<a href="${esc(apkHref)}" target="_blank" rel="noopener noreferrer" class="proj-link">${ICONS.download}Android APK</a>`;
+    document.getElementById('wf-actions').innerHTML = actions;
+
+    backdrop.classList.add('open');
+    runMotion(modal, { opacity: [0, 1], y: [18, 0], scale: [0.96, 1] }, { duration: 0.28, ease: [0.16, 1, 0.3, 1] });
+    runMotion('#wf-steps .wf-step', { opacity: [0, 1], x: [-18, 0] }, { duration: 0.32, delay: motionStagger ? motionStagger(0.055, { startDelay: 0.08 }) : 0, ease: [0.16, 1, 0.3, 1] });
+};
+
+window.closeWorkflow = function () {
+    const backdrop = document.getElementById('wf-backdrop');
+    if (backdrop) backdrop.classList.remove('open');
+};
 
 window.addProj = async function () {
     const name = prompt('Project name:');
@@ -1410,20 +1621,27 @@ function renderProjects(animateCards = false) {
 
     filtered.forEach((p, idx) => {
         const d = document.createElement('article');
-        const isFeatured = !q && idx === 0 && (pFilter === 'all' || pFilter === 'enterprise') && p.id === 'p_oil_fe';
+        const isFeatured = !q && idx === 0 && (pFilter === 'all' || pFilter === 'enterprise') && p.id === 'p_ai_support';
         d.className = isFeatured ? 'proj-card spotlight-card featured' : 'proj-card spotlight-card';
 
-        let catLabel = 'Enterprise & full-stack';
-        if (p.cat === 'game') catLabel = 'Game & interactive';
-        else if (p.cat === 'management') catLabel = 'Management system';
+        let catLabel = 'AI & Enterprise';
+        if (p.cat === 'game') catLabel = 'Game & Interactive';
+        else if (p.cat === 'management') catLabel = 'Management & .NET';
 
         let actionBtns = '';
         const liveHref = safeUrl(p.link);
         const ghHref = safeUrl(p.gh);
+        const videoHref = safeUrl(p.video);
         const apkHref = safeUrl(p.apk);
 
         if (liveHref) {
             actionBtns += `<a href="${esc(liveHref)}" target="_blank" rel="noopener noreferrer" class="proj-link primary">${ICONS.play}${p.cat === 'game' ? 'Play' : 'Live demo'}</a>`;
+        }
+        if (p.workflow && p.workflow.length) {
+            actionBtns += `<button type="button" class="proj-link" onclick="openWorkflow('${esc(p.id)}')">${ICONS.layers}Workflow</button>`;
+        }
+        if (videoHref) {
+            actionBtns += `<a href="${esc(videoHref)}" target="_blank" rel="noopener noreferrer" class="proj-link">${ICONS.video}Video</a>`;
         }
         if (ghHref) {
             actionBtns += `<a href="${esc(ghHref)}" target="_blank" rel="noopener noreferrer" class="proj-link">${ICONS.github}GitHub</a>`;
@@ -1434,6 +1652,7 @@ function renderProjects(animateCards = false) {
 
         const indexNum = String(idx + 1).padStart(2, '0');
         const stackHtml = (p.stack || []).map(s => `<span class="stag">${esc(s)}</span>`).join('');
+        const metricHtml = p.metric ? `<div class="proj-metric">${esc(p.metric)}</div>` : '';
 
         d.innerHTML = `
             <div>
@@ -1442,6 +1661,7 @@ function renderProjects(animateCards = false) {
                     <span class="proj-idx">${indexNum}</span>
                 </div>
                 <h3 class="proj-name">${esc(p.name)}</h3>
+                ${metricHtml}
                 <p class="proj-desc">${esc(p.desc)}</p>
                 <div class="proj-stack">${stackHtml}</div>
             </div>
@@ -1866,6 +2086,7 @@ window.addEventListener('keydown', (e) => {
     }
 
     if (e.key === 'Escape') {
+        closeWorkflow();
         document.getElementById('lb').classList.remove('open');
         const mob = document.getElementById('mob');
         if (mob && mob.classList.contains('open')) toggleMob();
