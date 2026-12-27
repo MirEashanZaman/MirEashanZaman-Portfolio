@@ -1077,9 +1077,12 @@ async function loadFieldsFromCloud() {
         const docSnap = await getDoc(docRef);
         if (docSnap.exists()) {
             const data = docSnap.data();
+            const hasUpdatedAbout = typeof data.a2 === 'string' && data.a2.includes('KothaGuard');
             document.querySelectorAll('[data-f]').forEach(el => {
                 const fieldId = el.dataset.f;
-                if (data[fieldId]) el.textContent = data[fieldId];
+                if (!data[fieldId]) return;
+                if (!hasUpdatedAbout && (fieldId === 'a1' || fieldId === 'a2' || fieldId === 'a3' || fieldId === 'cur1' || fieldId === 'cur2' || fieldId === 'cur3' || fieldId === 'home-sub')) return;
+                el.textContent = data[fieldId];
             });
             if (data.pf_pic) showProfilePic(data.pf_pic);
             if (data.cloud_proj) {
@@ -2112,6 +2115,13 @@ window.addEventListener('keydown', (e) => {
 });
 
 async function init() {
+    const isLocalAdmin = ['localhost', '127.0.0.1', ''].includes(window.location.hostname)
+        || window.location.protocol === 'file:'
+        || new URLSearchParams(window.location.search).get('admin') === '1';
+    if (isLocalAdmin) {
+        document.body.classList.add('admin-ui');
+    }
+
     if (localStorage.getItem('theme') === 'light') {
         document.body.classList.add('light-mode');
     }
