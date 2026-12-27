@@ -1308,6 +1308,15 @@ body.editing .photo-box:focus-within .photo-overlay {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    background-color: rgba(18, 21, 28, 0.78);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+}
+
+body.light-mode .about-bio {
+    background-color: rgba(255, 255, 255, 0.86);
 }
 
 .about-bio p {
@@ -1318,7 +1327,8 @@ body.editing .photo-box:focus-within .photo-overlay {
 }
 
 .cur-card {
-    background-color: var(--surface);
+    background-color: rgba(18, 21, 28, 0.86);
+    backdrop-filter: blur(10px);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 20px 24px;
@@ -1326,6 +1336,10 @@ body.editing .photo-box:focus-within .photo-overlay {
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     box-shadow: var(--shadow-sm);
+}
+
+body.light-mode .cur-card {
+    background-color: rgba(255, 255, 255, 0.9);
 }
 
 .cur-item {
@@ -1349,13 +1363,22 @@ body.editing .photo-box:focus-within .photo-overlay {
 .stack-g {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding-top: 8px;
+    gap: 14px;
+    background-color: rgba(18, 21, 28, 0.86);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+body.light-mode .stack-g {
+    background-color: rgba(255, 255, 255, 0.9);
 }
 
 .stack-row {
     display: grid;
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: 140px 1fr;
     align-items: baseline;
     gap: 12px;
 }
@@ -1363,7 +1386,13 @@ body.editing .photo-box:focus-within .photo-overlay {
 .stack-lbl {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--muted);
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+body:not(.admin-ui) #ebtn,
+body:not(.admin-ui) #ebtn2 {
+    display: none;
 }
 
 .stack-badges {
