@@ -210,10 +210,10 @@ const ARCH_SYSTEMS = {
         title: 'KothaGuard: Scam Shield',
         kicker: 'Twilio Voice AI Hackathon · Workflow',
         nodes: [
-            { name: 'Forwarded call interception', detail: 'Twilio Voice webhook + TwilioSignatureGuard verification', tag: 'Twilio Voice', spec: 'Solo Track 1 Voice AI Agent · Signature-verified call webhooks', label: 'GitHub repo', href: 'https://github.com/MirEashanZaman/KothaGuard-Scam-Shield' },
-            { name: 'Bangla Voice AI ConversationRelay', detail: 'Stalls fake bKash/Nagad/bank agents · DTMF 2 English fallback', tag: 'WSS Relay', spec: 'Real-time WebSocket prompt/interrupt stream via ConversationRelay', label: 'GitHub repo', href: 'https://github.com/MirEashanZaman/KothaGuard-Scam-Shield' },
+            { name: 'Forwarded call interception', detail: 'Twilio Voice webhook + TwilioSignatureGuard verification', tag: 'Twilio Voice', spec: 'Solo Track 1 Voice AI Agent · Signature-verified call webhooks', label: 'Live dashboard', href: 'https://kothaguard-scam-shield.netlify.app/' },
+            { name: 'Bangla Voice AI ConversationRelay', detail: 'Stalls fake bKash/Nagad/bank agents · DTMF 2 English fallback', tag: 'WSS Relay', spec: 'Real-time WebSocket prompt/interrupt stream via ConversationRelay', label: 'Live dashboard', href: 'https://kothaguard-scam-shield.netlify.app/' },
             { name: 'Live fraud scoring & DLP redaction', detail: '0–100 Gemini structured risk scoring + OTP/PIN redaction', tag: 'Gemini AI', spec: 'RiskScorerService · instant PII/PIN redaction before storage', label: 'GitHub repo', href: 'https://github.com/MirEashanZaman/KothaGuard-Scam-Shield' },
-            { name: 'Deduplicated SMS & live dashboard', detail: 'Triggers Twilio SMS alert at risk >= 75 + live Next.js feed', tag: 'Next.js', spec: 'Real-time transcript & risk telemetry streamed to dashboard', label: 'GitHub repo', href: 'https://github.com/MirEashanZaman/KothaGuard-Scam-Shield' }
+            { name: 'Deduplicated SMS & live dashboard', detail: 'Triggers Twilio SMS alert at risk >= 75 + live Next.js feed', tag: 'Next.js', spec: 'Real-time transcript & risk telemetry streamed to dashboard', label: 'Live dashboard', href: 'https://kothaguard-scam-shield.netlify.app/' }
         ]
     },
     'teach-me-back': {
@@ -390,10 +390,10 @@ const DEFAULT_PROJECTS = [
         id: 'p_kothaguard',
         cat: 'enterprise',
         name: 'KothaGuard: Scam Shield (Twilio Voice AI)',
-        metric: 'Twilio Voice AI Hackathon · Live Bangla Guard',
+        metric: 'Twilio Voice AI Hackathon · Live Dashboard',
         desc: 'AI phone bodyguard that answers suspicious mobile-banking calls in natural Bangla via Twilio ConversationRelay (DTMF 2 English fallback), stalls fake bKash/Nagad scammers, scores risk 0–100 live with Gemini, redacts OTP/PINs, and texts instant alerts.',
         stack: ['TypeScript', 'NestJS', 'Twilio Voice', 'WebSockets', 'Gemini AI', 'Next.js'],
-        link: '',
+        link: 'https://kothaguard-scam-shield.netlify.app/',
         gh: 'https://github.com/MirEashanZaman/KothaGuard-Scam-Shield',
         workflow: [
             { title: 'Call Forwarding & Signature Verification', desc: 'Suspicious calls forward to a dedicated Twilio number; TwilioSignatureGuard validates incoming /voice and /status webhooks.' },
@@ -439,10 +439,10 @@ const DEFAULT_PROJECTS = [
         id: 'p_pharma',
         cat: 'enterprise',
         name: 'PharmaTrace-ES (Blockchain Track-and-Trace)',
-        metric: '158 Backend + 95 Contract Tests · Groth16 ZK',
+        metric: 'Live App · 158 Backend + 95 Contract Tests · Groth16 ZK',
         desc: 'Decentralized pharmaceutical provenance platform with a NestJS 11 Event Sourcing, CQRS, and Saga custody handover backend, 11 Solidity smart contracts (ERC-721 digital twins, escrow, ERC-4337), Groth16 ZK temperature proofs, and Next.js 14 console.',
         stack: ['NestJS 11', 'Next.js 14', 'Solidity', 'Hardhat', 'Groth16 ZK', 'PostgreSQL', 'CQRS'],
-        link: '',
+        link: 'https://pharma-trace-frontend.vercel.app',
         gh: 'https://github.com/MirEashanZaman/pharma-trace',
         workflow: [
             { title: 'GS1 Serialization & On-Chain Minting', desc: 'Factory batches receive GS1 EPCIS 2.0 / DataMatrix IDs and ERC-721 digital twins with Merkle batch attestations across 11 Solidity contracts.' },
@@ -502,11 +502,11 @@ const DEFAULT_PROJECTS = [
     },
     {
         id: 'p_ecommerce_net10',
-        cat: 'management',
+        cat: 'dotnet',
         name: 'E-Commerce Web Application (.NET 10)',
         metric: '.NET 10 · EF Core 10 · ASP.NET Identity',
         desc: 'Collaborative ASP.NET Core MVC e-commerce platform targeting .NET 10 with Entity Framework Core 10, SQL Server, ASP.NET Core Identity authentication, catalog & cart management, checkout flow, and order status tracking.',
-        stack: ['C#', '.NET 10', 'ASP.NET Core MVC', 'EF Core 10', 'SQL Server'],
+        stack: ['C#', '.NET 10', 'ASP.NET Core MVC', 'EF Core 10', 'SQL Server', 'Identity'],
         link: '',
         gh: 'https://github.com/MirEashanZaman/E-Commerce-web-application',
         workflow: [
@@ -518,7 +518,7 @@ const DEFAULT_PROJECTS = [
     },
     {
         id: 'p_car',
-        cat: 'management',
+        cat: 'dotnet',
         name: 'Car Showroom Management System',
         desc: 'Role-based C# WinForms desktop application with an ADO.NET data layer for automotive showrooms to manage car inventory, EMI installment plans, customer contracts, and invoicing.',
         stack: ['C#', 'WinForms', 'ADO.NET', 'SQL Server'],
@@ -527,7 +527,7 @@ const DEFAULT_PROJECTS = [
     },
     {
         id: 'p_ap_dotnet',
-        cat: 'management',
+        cat: 'dotnet',
         name: 'ASP.NET Enterprise Core & Labs',
         desc: 'C# ASP.NET enterprise coursework and lab implementations from AIUB covering asynchronous pipelines, repository patterns, and business services.',
         stack: ['C#', 'ASP.NET', 'LINQ', 'Entity Framework'],
@@ -548,7 +548,7 @@ const DEFAULT_PROJECTS = [
         cat: 'management',
         name: 'Hotel Management System',
         desc: 'Hospitality MVC application with role-specific dashboards for administrators, reception staff, and guests, managing room lifecycles, service requests, and automated invoices.',
-        stack: ['PHP', 'MySQL', 'JavaScript', 'REST API'],
+        stack: ['PHP', 'MySQL', 'JavaScript', 'CSS3', 'MVC'],
         link: '',
         gh: 'https://github.com/MirEashanZaman/Hotel-Management-System'
     },
@@ -569,6 +569,22 @@ const DEFAULT_PROJECTS = [
         stack: ['PHP', 'MySQL', 'AJAX', 'CSS3'],
         link: '',
         gh: 'https://github.com/MirEashanZaman/Travel-Guide'
+    },
+    {
+        id: 'p_sector_zero',
+        cat: 'game',
+        name: 'Sector Zero (3D Multiplayer FPS)',
+        metric: 'Live 3D Game · Three.js 0.187 · WebSockets',
+        desc: 'Real-time 3D browser shooter built with Three.js, Node.js, and WebSockets (ws), featuring audited GLB 3D weapon assets, low-latency multiplayer state sync, and Render cloud deployment.',
+        stack: ['Three.js', 'WebSockets (ws)', 'Node.js', 'GLB 3D', 'JavaScript'],
+        link: 'https://sector-zero-owj7.onrender.com',
+        gh: 'https://github.com/MirEashanZaman/sector-zero',
+        workflow: [
+            { title: 'Three.js 3D Scene & GLB Weapon Pipeline', desc: 'Loads SHA-256 verified GLB 3D weapon models and spatial lighting in a 60fps Three.js WebGL renderer.' },
+            { title: 'WebSocket Multiplayer Engine', desc: 'Node.js + ws server synchronizes player transforms, projectiles, and arena state in real time.' },
+            { title: 'Storage Reliability & Asset Auditing', desc: 'Follows V8.6 release readiness checklists with asset integrity verification and deployment guards.' },
+            { title: 'Live Cloud Deployment', desc: 'Hosted live on Render for instant zero-install browser play.' }
+        ]
     },
     {
         id: 'p_chess',
@@ -1073,10 +1089,11 @@ async function loadFieldsFromCloud() {
                         const normCat = (c) => {
                             const v = String(c || '').toLowerCase();
                             if (v === 'game' || v === 'games') return 'game';
-                            if (v === 'management' || v === 'desktop') return 'management';
+                            if (v === 'dotnet' || v === '.net' || v === 'csharp' || v === 'desktop') return 'dotnet';
+                            if (v === 'management') return 'management';
                             return 'enterprise';
                         };
-                        const hasCurrentFlagships = cloudList.some(p => p.id === 'p_kothaguard') && cloudList.some(p => p.cat === 'enterprise');
+                        const hasCurrentFlagships = cloudList.some(p => p.id === 'p_sector_zero') && cloudList.some(p => p.cat === 'dotnet');
                         if (hasCurrentFlagships) {
                             projects = cloudList.map(p => ({ ...p, cat: normCat(p.cat) }));
                         } else {
@@ -1625,8 +1642,9 @@ function renderProjects(animateCards = false) {
         d.className = isFeatured ? 'proj-card spotlight-card featured' : 'proj-card spotlight-card';
 
         let catLabel = 'AI & Enterprise';
-        if (p.cat === 'game') catLabel = 'Game & Interactive';
-        else if (p.cat === 'management') catLabel = 'Management & .NET';
+        if (p.cat === 'game') catLabel = 'Games & 3D';
+        else if (p.cat === 'dotnet') catLabel = 'C# & .NET';
+        else if (p.cat === 'management') catLabel = 'Management';
 
         let actionBtns = '';
         const liveHref = safeUrl(p.link);
